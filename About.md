@@ -1,5 +1,4 @@
-# About
-This page is created as a walkthrough with code snippets and comments to this repo
+>This page is created as a walkthrough with code snippets and comments to this repo
 ### Optimistic lock
 Feature is implemented in [UpdateProfileCommandHandler](https://github.com/LexKutler/Profiler/blob/6b366d0b69982e6a990f9c9d9fade0c316f1293c/ProfilerCQRS/CommandHandlers/UpdateProfileCommandHandler.cs#L70). The idea is to find document that is being updated, do side-quests (like inserting event to another collection), and then compare timestamps so that transaction is aborted if another request caused a change to that document. Idea was generously borrowed from [here](https://stackoverflow.com/questions/33928136/mongodb-optimistic-concurrency-control-with-net)
 ```
